@@ -1,0 +1,380 @@
+/* 登录 / 注册表单通用视觉样式 */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- 表单字段 ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.field__optional {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.field__control {
+  position: relative;
+  display: block;
+}
+
+.field__icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: #7f8bb8;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 38px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 166, 255, 0.18);
+  background: rgba(7, 10, 26, 0.55);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field__input::placeholder {
+  color: #5d678f;
+}
+
+.field__input:hover {
+  border-color: rgba(148, 166, 255, 0.32);
+}
+
+.field__input:focus {
+  border-color: rgba(139, 123, 255, 0.8);
+  background: rgba(10, 14, 34, 0.78);
+  box-shadow:
+    0 0 0 3px rgba(139, 123, 255, 0.16),
+    0 0 24px -8px rgba(139, 123, 255, 0.6);
+}
+
+.field__control:focus-within .field__icon {
+  color: #b9b0ff;
+}
+
+.field__input--has-action {
+  padding-right: 42px;
+}
+
+.field--error .field__input {
+  border-color: rgba(255, 123, 147, 0.7);
+}
+
+.field--error .field__input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 123, 147, 0.14);
+}
+
+.field--error .field__icon {
+  color: #ff8ba1;
+}
+
+.field__error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--danger);
+}
+
+.field__action {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #7f8bb8;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field__action:hover {
+  color: #dbe2ff;
+  background: rgba(139, 123, 255, 0.14);
+}
+
+.field__action svg {
+  width: 18px;
+  height: 18px;
+}
+
+.field__input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.field__input[type='number']::-webkit-outer-spin-button,
+.field__input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field__input:-webkit-autofill,
+.field__input:-webkit-autofill:hover,
+.field__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px #0c1129 inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* ---------- 性别分段选择 ---------- */
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  height: 46px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 166, 255, 0.18);
+  background: rgba(7, 10, 26, 0.55);
+}
+
+.segmented__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.segmented__item input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented__item:hover {
+  color: #e3e8ff;
+}
+
+.segmented__item.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(139, 123, 255, 0.42), rgba(88, 199, 255, 0.28));
+  box-shadow:
+    inset 0 0 0 1px rgba(160, 148, 255, 0.5),
+    0 4px 14px -6px rgba(108, 92, 231, 0.8);
+}
+
+.segmented__item:has(input:focus-visible) {
+  outline: 2px solid rgba(139, 123, 255, 0.85);
+  outline-offset: 1px;
+}
+
+/* ---------- 提示信息 ---------- */
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: alert-in 0.25s ease;
+}
+
+.alert svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.alert--error {
+  color: #ffc2ce;
+  background: rgba(255, 86, 118, 0.1);
+  border-color: rgba(255, 123, 147, 0.28);
+}
+
+.alert--success {
+  color: #b9f6e4;
+  background: rgba(98, 227, 194, 0.09);
+  border-color: rgba(98, 227, 194, 0.26);
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 提交按钮 ---------- */
+
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #6c5ce7 0%, #8b7bff 38%, #4fb9ff 100%);
+  background-size: 160% 100%;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  box-shadow:
+    0 12px 32px -12px rgba(108, 92, 231, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease,
+    background-position 0.5s ease;
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-position: 100% 0;
+  box-shadow:
+    0 16px 38px -12px rgba(108, 92, 231, 1),
+    inset 0 0 0 1px rgba(180, 170, 255, 0.25);
+}
+
+.submit-btn:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.995);
+}
+
+.submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+  filter: saturate(0.85);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 底部切换文字 ---------- */
+
+.text-switch {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.text-switch__btn {
+  border: none;
+  background: none;
+  padding: 2px 4px;
+  border-radius: 6px;
+  color: #b3a8ff;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.text-switch__btn:hover {
+  color: #d7d1ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 面板切换过渡 ---------- */
+
+.form-enter-active,
+.form-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.form-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.form-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}

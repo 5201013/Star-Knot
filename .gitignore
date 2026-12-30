@@ -1,0 +1,15 @@
+# 系统和编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 通用日志
+*.log
+
+# 环境变量（前后端都可能有）
+.env
+.env.*.local
+
+# 临时文件
+*.tmp
