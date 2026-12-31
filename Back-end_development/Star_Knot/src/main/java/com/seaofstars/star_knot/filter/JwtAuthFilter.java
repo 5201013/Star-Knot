@@ -28,7 +28,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     // 白名单
     private static final Set<String> WHITE_LIST = Set.of(
             "/user/login",
-            "/user/register"
+            "/user/register",
+            "/user/emailLogin",
+            "/user/emailLogin/sendCode",
+            "/user/emailLogin/code"
     );
 
     private static final String BEARER_PREFIX = "Bearer ";

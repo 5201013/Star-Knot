@@ -10,4 +10,10 @@ public interface userService {
     Result register(userDTO userDTO);
 
     Result login(userDTO userDTO);
+
+    Result emailLogin(userDTO userDTO);
+
+    Result sendCode(userDTO userDTO);
+
+    Result code(userDTO userDTO);
 }

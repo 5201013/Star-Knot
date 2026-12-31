@@ -1,15 +1,52 @@
 spring:
   application:
     name: Star_Knot
+  # 私密配置（数据库账号密码、Redis 密码、JWT secret、邮箱账号授权码等）放在本地文件 application-local.yaml
+  # 该文件已被 .gitignore 忽略，不会提交；新环境需自行创建
+  config:
+    import: optional:classpath:application-local.yaml
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/star_knot?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
-    username: root
-    password: 147256
+    # username、password 见 application-local.yaml
+  data:
+    redis:
+      host: 127.0.0.1 # 本机redisIP地址
+      port: 6379
+      # password 见 application-local.yaml
+      database: 1
+      timeout: 5000ms # Redis客户端操作超时时间
+      lettuce: # Spring Boot 默认 Lettuce 连接池
+        pool:
+          max-active: 8 # 最大连接（并发上限），最多同时 8 个 Redis 操作在跑，超了要排队
+          max-idle: 8 # 最大空闲连接，多了要回收
+          min-idle: 0
+          max-wait: 3000ms # 等待时间，池里连接被借完了，需要等待别的空闲连接，超时就失败
+
 mybatis:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 jwt:
-  secret: star_knot # JWT密钥
+  # secret 见 application-local.yaml
   expiration: 86400 # JWT过期时间，单位秒
+
+mail:
+  host: smtp.qq.com
+  port: 465
+  protocol: smtps
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+        ssl:
+          enable: true
+  # username、password 见 application-local.yaml
+
+app:
+  mail:
+    code-expire-seconds: 300 # 有效期
+    send-cooldown-seconds: 30 # 冷却时间
+    # from 见 application-local.yaml

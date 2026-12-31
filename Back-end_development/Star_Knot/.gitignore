@@ -1,33 +1,40 @@
-HELP.md
+# 构建产物
 target/
-.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# Maven Wrapper：只忽略 jar，.mvn/wrapper/maven-wrapper.properties 需要提交
+.mvn/wrapper/maven-wrapper.jar
+
+# 本地私密配置（数据库账号密码、JWT secret、邮箱账号授权码等）
+application-local.yaml
+
+# 生成文件
+HELP.md
+.apt_generated
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
 .vscode/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/nb-gradle/
+
+# STS
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
